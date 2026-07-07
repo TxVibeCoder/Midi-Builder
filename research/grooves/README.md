@@ -89,3 +89,8 @@ anchor for a given groove), not a new code mechanism.
 - `albert_collins.md` — staccato, space, stop-time Telecaster style
 - `john_lee_hooker.md` — one-chord drone/boogie, foot-stomp pulse
 - `freddie_king.md` — Texas-to-Chicago instrumental shuffle, funkier later era
+- `country/` — 12 country styles (honky-tonk, Ray Price shuffle, Nashville Sound,
+  Bakersfield, outlaw, western swing, bluegrass, rockabilly, Cajun/Tex-Mex, waltz,
+  90s neotraditional), see `country/README.md`
+- `modern_worship/` — arrangement/dynamics methodology (not a fixed rhythmic pattern like
+  the other docs — see `modern_worship/README.md` for why this category is different)
