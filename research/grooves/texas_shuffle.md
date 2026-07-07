@@ -16,6 +16,12 @@ the 2/4 honky-tonk feel that dominated country music before it. Stevie Ray Vaugh
 Double Trouble (Chris Layton, drums; Tommy Shannon, bass) are the canonical modern
 reference point — "Pride and Joy" (1983) is documented at **126 BPM**, 4/4.
 
+**Tempo across the catalog is wider than one reference point suggests.** "Cold Shot" runs
+~109-115 BPM, "Scuttle Buttin'" ~158-162 BPM (per song-tempo databases — treat these as
+approximate, not citation-quality sources the way the rest of this doc is). Real SRV-style
+shuffles span roughly **109-162 BPM**; 126 BPM (Pride and Joy) is a reasonable single
+reference point, not the ceiling or floor of the style.
+
 Note: "Texas shuffle" and "Chicago/double shuffle" are used loosely and inconsistently
 across sources — some drummers use the names interchangeably. The specific, most-cited
 distinguishing feature of the *Texas* shuffle is the four-on-the-floor kick; the Chicago
@@ -71,6 +77,18 @@ hi-hat and filled by a ghost note instead:
   next bar's root chromatically or diatonically), not as continuous scalar walking through
   every beat.
 
+## Guitar (rhythm) — newly verified, extends beyond drums/bass
+
+SRV's rhythm guitar technique is built on percussive muted "rakes" (an upstroke raked across
+muted strings, landing on the "a" of the triplet, played slightly behind the beat for push)
+contrasted hard against accented fretted chord hits — one lesson source describes his rhythm
+playing as full of "constant thumb-over-the-neck bass notes, muted ghost strokes and
+percussive accents." The dynamic *contrast* between near-silent ghost rakes and loud accents
+is the documented principle. Specific MIDI velocity numbers (e.g. "ghost rakes at 20-45,
+accents at 95-120") are **not attested anywhere** — they're a plausible implementation
+choice for translating the qualitative contrast into MIDI, not a sourced fact. If used, treat
+them as your own calibration decision, not a citation.
+
 ## Applying this in code
 
 Compose the note data directly (triplet-grid drum hits, quarter-note bass pulses using
@@ -97,3 +115,5 @@ and `bass.py`'s `apply_velocity_dynamics`/`add_ghost_notes`/`apply_slide_or_hamm
 - [Blues Shuffle Groove Exercises with Ghost Notes — Drumology](https://drumologytutorials.com/drum-tutorials/p/blues-shuffle-fatbacks-with-ghost-notes-bwsas)
 - [Lesson: Ghost Notes Style and Placement — DRUM! Magazine](https://drummagazine.com/lesson-ghost-note-style-and-placement/)
 - [12 Shuffle Drum Grooves — beat-note.app](https://beat-note.app/blog/genre/technique/2024/08/14/shuffle-drum-grooves/)
+- [Blackstar Amplification — Stevie Ray Vaughan Style Raking](https://blackstaramps.com/lessons/stevie-ray-vaughan-style-raking/)
+- Song-tempo databases (SongBPM, GetSongBPM) for the Cold Shot / Scuttle Buttin' tempo range — approximate, not primary sources
