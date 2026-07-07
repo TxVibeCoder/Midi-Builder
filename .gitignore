@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Generated output — scratch, not source of truth
+output/*.mid
+output/*.wav
+output/*.mp3
+output/*.aiff
+!output/.gitkeep
+
+# Secrets — never committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*secret*
+
+# Claude Code local/session state
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
