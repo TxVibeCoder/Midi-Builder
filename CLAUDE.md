@@ -20,7 +20,10 @@ pass.
 - `skills/` — Claude Code skills. One `humanize-<instrument>` skill per instrument
   (thin wrapper: when to reach for it, how to call the matching `midi_builder` module)
   plus `build-midi`, the orchestrator skill that goes idea → arrangement → MIDI file.
-- `output/` — generated `.mid` files (gitignored; scratch, not source of truth).
+- `output/` — generated `.mid`/`.wav`/`.mp3` files (gitignored; scratch, not source of truth).
+- `assets/soundfonts/` — General MIDI soundfont(s) used for audio preview rendering
+  (gitignored — large binaries, fetched on demand, not committed). See Audio preview
+  rendering below.
 
 ## Conventions
 
@@ -36,6 +39,30 @@ pass.
   `midi_builder/humanize/*.py` (and noting why in the matching research doc) over
   patching a single generation script.
 - Uses [mido](https://mido.readthedocs.io/) for MIDI I/O.
+
+## Audio preview rendering
+
+MP3 previews (full mix + individual instrument stems) are a valued output — see project
+memory / prior sessions. `midi_builder/render.py` implements the pipeline:
+`write_midi` (`.mid`) -> **FluidSynth** renders to WAV against `assets/soundfonts/FluidR3_GM.sf2`
+-> **ffmpeg** encodes WAV -> MP3 (`libmp3lame`, 192kbps). Stems are rendered by writing each
+instrument's part as its own single-track MIDI file and running it through the same
+FluidSynth/ffmpeg steps independently — not isolated after the fact from a combined render.
+
+Use `render.render_previews(parts, bpm, output_dir, base_name)` (same `parts` shape as
+`midi_io.write_midi`) to get a full mix + one stem MP3 per part in one call; it returns
+`{"mix": path, "stems": {name: path}}`. Lower-level: `render_midi_to_wav` and `wav_to_mp3`.
+
+Both tools are located via `shutil.which` first, falling back to known install paths on this
+machine if not on PATH: FluidSynth was installed via chocolatey
+(`C:\ProgramData\chocolatey\bin\fluidsynth.exe`, not on PATH by default) and ffmpeg via
+winget (already present, has `libmp3lame`). **FluidSynth quirk on this build:** it was
+"compiled without getopt support" — combined short flags like `-ni` silently fail to parse
+and it hangs waiting on stdin; flags must be passed separately (`-n -i`, not `-ni`).
+`render.py` already does this correctly — don't reintroduce combined flags. FluidSynth's
+fast-render also pads several seconds of trailing silence onto the WAV regardless of content
+length; `render_midi_to_wav` trims to the MIDI's own `mido`-computed length + a short tail
+via ffmpeg, don't skip that trim step.
 
 ## Repo sanitation policy
 
@@ -56,3 +83,10 @@ pass.
 
 Piano, bass guitar, acoustic guitar (strumming), acoustic drums. More to come — see
 Core Goal 4 in PROJECT_INTENT.md (strings, brass, woodwinds, synths, vocals, ...).
+
+## Related projects (standalone — see PROJECT_INTENT.md)
+
+- `C:\Dev\Documents\FORGE` — in-progress live-performance DAW (real-time/controller-driven).
+- `C:\Dev\Documents\MOOG Project` — houses SynthStack, MP3 Press, ClipKit, Board Builder.
+- These are isolated, single-purpose projects. MIDI Builder doesn't integrate with them
+  directly (e.g. audio rendering here is self-contained, not routed through MP3 Press).

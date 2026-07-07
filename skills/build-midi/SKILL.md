@@ -56,10 +56,27 @@ research-backed numeric humanization to the per-instrument skills.
    Drum parts must go on MIDI channel 9 (channel 10 in 1-indexed GM convention) to hit the
    GM drum kit. Output always goes in `output/` (gitignored — scratch, not source of truth).
 
-5. **Report what was built**: structure, instruments, bpm/key, and any placeholder/gap
-   instruments from step 3. If something sounds wrong when played back, the fix belongs in
-   the relevant research doc + humanize module (per the Working Philosophy in
-   PROJECT_INTENT.md), not a one-off patch to this session's output.
+5. **Render audio previews** (full mix + per-instrument stems, always — this is a valued
+   part of the deliverable, not optional) with `midi_builder.render.render_previews`, using
+   the *same* `parts` list from step 4:
+
+   ```python
+   from midi_builder.render import render_previews
+
+   result = render_previews(parts, bpm=bpm, output_dir="output", base_name="<descriptive-name>")
+   # result == {"mix": "output/<name>.mp3", "stems": {"Piano": "output/<name>_piano.mp3", ...}}
+   ```
+
+   Requires FluidSynth + `assets/soundfonts/FluidR3_GM.sf2` + ffmpeg locally (see CLAUDE.md
+   "Audio preview rendering" for install locations and known quirks on this machine — notably
+   FluidSynth's combined short flags don't parse, `render.py` already handles this correctly).
+   If FluidSynth or the soundfont is missing, say so explicitly and hand back the `.mid` file
+   alone rather than silently skipping audio.
+
+6. **Report what was built**: structure, instruments, bpm/key, the MP3 mix + stem paths, and
+   any placeholder/gap instruments from step 3. If something sounds wrong when played back,
+   the fix belongs in the relevant research doc + humanize module (per the Working Philosophy
+   in PROJECT_INTENT.md), not a one-off patch to this session's output.
 
 ## Compounding quality
 

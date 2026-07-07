@@ -28,9 +28,17 @@ Inspired by GarageBand's "Smart Drummer" — instead of separate sliders for vol
 
 ## Relationship to Other Projects
 
-- **Not a replacement for Forge.** Forge is being built for live, real-time control (EDM-style, controller-driven performance) — a different problem from generating arrangement drafts. MIDI Builder is about composition and drafting; Forge is about live playback and control.
-- **Feeds Forge and other tools.** Humanization skills and generated MIDI drafts from this project should be usable as raw material inside Forge or other audio tools, not siloed.
-- **Standalone from SynthStack, John (stem separator), and the MP3 converter.** Those remain isolated, single-purpose projects. This project doesn't need to integrate with them directly.
+- **Not a replacement for Forge** (`C:\Dev\Documents\FORGE`). Forge is being built for
+  live, real-time control (EDM-style, controller-driven performance) — a different problem
+  from generating arrangement drafts. MIDI Builder is about composition and drafting; Forge
+  is about live playback and control.
+- **Feeds Forge and other tools.** Humanization skills and generated MIDI drafts from this
+  project should be usable as raw material inside Forge or other audio tools, not siloed.
+- **Standalone from the MOOG Project** (`C:\Dev\Documents\MOOG Project`), which houses
+  SynthStack, MP3 Press, ClipKit, and Board Builder, and from John (stem separator). Those
+  remain isolated, single-purpose projects. This project doesn't need to integrate with them
+  directly — if MIDI Builder ever needs MP3 rendering, that's handled locally (see
+  `output`/audio-rendering notes in CLAUDE.md), not by reaching into MP3 Press.
 
 ## What "Done" Looks Like for a Session
 

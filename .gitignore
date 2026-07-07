@@ -16,6 +16,11 @@ output/*.mp3
 output/*.aiff
 !output/.gitkeep
 
+# Soundfonts — large binary assets, fetched on demand, not tracked
+assets/soundfonts/*.sf2
+assets/soundfonts/*.sf3
+!assets/soundfonts/.gitkeep
+
 # Secrets — never committed
 .env
 .env.*
