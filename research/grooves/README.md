@@ -94,6 +94,9 @@ anchor for a given groove), not a new code mechanism.
   90s neotraditional), see `country/README.md`
 - `modern_worship/` — arrangement/dynamics methodology (not a fixed rhythmic pattern like
   the other docs — see `modern_worship/README.md` for why this category is different)
+- `rock/` — 4 rock styles (British Invasion, classic/arena rock, punk, 90s alt/grunge),
+  see `rock/README.md` — the first collection here where the genre-level finding is that
+  swing ratio doesn't apply at all (straight subdivision + backbeat instead)
 
 ## CATALOG.md: the flat lookup table
 

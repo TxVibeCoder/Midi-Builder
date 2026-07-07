@@ -32,6 +32,10 @@ searches, not a full batch) — treat its claims as more provisional than a `ful
 | 90s Neotraditional Country | George Strait \| Reba McEntire \| Dwight Yoakam \| New Traditionalists | country/ | `country/neotraditional_90s.md` | 1984-1996 "New Traditionalist" movement, reaction to pop-crossover country | full |
 | Modern Worship — Instrument Roles | worship band \| praise band | modern_worship/ | `modern_worship/instrument_roles.md` | Not an artist/style doc — per-instrument arrangement guidance for modern worship | full |
 | Modern Worship — Templates | worship arrangement \| praise song structure | modern_worship/ | `modern_worship/templates.md` | Not an artist/style doc — 5 song-type arrangement templates | full |
+| British Invasion | Beatles \| Rolling Stones \| Ringo Starr \| Charlie Watts \| early 60s rock | rock/ | `rock/british_invasion.md` | Early Beatles/Stones (~1963-66); distinctive non-generic drummers, straight subdivision | full |
+| Classic / Arena Rock | Led Zeppelin \| John Bonham \| Queen \| Brian May \| Boston \| Tom Scholz | rock/ | `rock/classic_arena_rock.md` | Powerful tom-heavy drumming, heavily layered/orchestrated guitar production | full |
+| Punk | Ramones \| Tommy Ramone \| Sex Pistols | rock/ | `rock/punk.md` | Fast, narrow, deliberately consistent pocket — a contrast case, not "zero humanization" | full |
+| 90s Alt / Grunge | Nirvana \| Kurt Cobain \| Soundgarden \| Matt Cameron \| Pearl Jam | rock/ | `rock/90s_alt_grunge.md` | Loud-quiet-loud dynamics; Soundgarden's real odd time signatures (5/4, 7/8, 7/4, 15/8) | full |
 
 ## Keeping this file in sync
 
