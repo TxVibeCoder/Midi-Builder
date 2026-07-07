@@ -33,6 +33,15 @@ Each `chords` entry needs `start`, `duration`, `notes` (pitches in the voicing),
 Up-strums automatically drop the lowest 2-3 strings (`UP_STRUM_DROP_STRINGS`) — real players
 usually only catch the top 3-4 strings on an upstroke.
 
+`dynamic_level` (one of `ppp..fff`) genuinely scales the output, not just a label — it moves
+a whole song section quieter/louder while preserving the internal down/up contour: within any
+given `dynamic_level`, downbeat down-strums sit two dynamic-ladder steps louder than the base
+level, other down-strums one step louder, and up-strokes at the base level itself. That
+contour (and the exact numbers) is what `VELOCITY_DOWNBEAT_DOWN`/`OTHER_DOWN`/`UP` encode at
+`dynamic_level="mf"` — passing `"pp"` or `"ff"` shifts the whole contour up/down the
+`DYNAMIC_VELOCITY_RANGES` ladder instead of reproducing the same velocities regardless of
+the setting.
+
 ## Lower-level functions (compose these directly for finer control)
 
 - `strum_chord(notes, bpm, direction="down", spread_ms=None, rng=None)` — staggers a simultaneous

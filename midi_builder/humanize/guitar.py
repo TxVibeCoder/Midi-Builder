@@ -16,7 +16,10 @@ DOWN_STRUM_MAX_STRINGS = 6  # downstrokes typically hit 5-6 strings
 UP_STRUM_MAX_STRINGS = 4  # upstrokes usually only catch the top 3-4 strings
 UP_STRUM_DROP_STRINGS = (2, 3)  # up-strums omit the lowest 2-3 notes of the voicing
 
-# --- Velocity map for a driving 4/4 acoustic part (Section 1, Section 5) ---
+# --- Velocity map for a driving 4/4 acoustic part at dynamic_level="mf" (Section 1, Section 5).
+# These are the mf-equivalent reference values; humanize_guitar_part derives the actual
+# per-direction ranges at any dynamic_level from DYNAMIC_VELOCITY_RANGES (see
+# _directional_velocity_ranges), which reproduces these exact numbers when dynamic_level="mf".
 VELOCITY_DOWNBEAT_DOWN = (100, 110)  # downbeat down-strums
 VELOCITY_OTHER_DOWN = (85, 95)  # other (non-downbeat) down-strums
 VELOCITY_UP = (65, 80)  # up-strums, softer than downstrokes
@@ -44,6 +47,7 @@ DYNAMIC_VELOCITY_RANGES = {
     "ff": (100, 115),
     "fff": (115, 126),
 }  # scaled analog of the driving-4/4 velocity map (Section 1/5), fff capped below 127
+DYNAMIC_LEVELS = ["ppp", "pp", "p", "mp", "mf", "f", "ff", "fff"]  # ordered, for stepping relative to a base level
 
 # --- Muted / ghost "chuck" strokes (Section 2, "Palm mutes and ghost/muted chuck strokes") ---
 MUTED_HIT_DURATION_MS = (10, 30)  # very short notes representing a percussive chuck/scratch
@@ -164,6 +168,19 @@ def add_muted_hit(notes, bpm, position_beat, pitch_set, velocity_range=MUTED_HIT
     return list(notes) + hits
 
 
+def _directional_velocity_ranges(dynamic_level):
+    """Downbeat down-strums sit two dynamic-ladder steps above the base level, other downstrokes
+    one step above, up-strokes at the base level itself — the contour VELOCITY_DOWNBEAT_DOWN/
+    OTHER_DOWN/UP encode at dynamic_level="mf" (their original calibration), generalized to any
+    level so dynamic_level actually changes the output instead of being ignored."""
+    idx = DYNAMIC_LEVELS.index(dynamic_level) if dynamic_level in DYNAMIC_LEVELS else DYNAMIC_LEVELS.index("mf")
+    last = len(DYNAMIC_LEVELS) - 1
+    up_range = DYNAMIC_VELOCITY_RANGES[DYNAMIC_LEVELS[min(idx, last)]]
+    other_down_range = DYNAMIC_VELOCITY_RANGES[DYNAMIC_LEVELS[min(idx + 1, last)]]
+    downbeat_down_range = DYNAMIC_VELOCITY_RANGES[DYNAMIC_LEVELS[min(idx + 2, last)]]
+    return downbeat_down_range, other_down_range, up_range
+
+
 def _voicing_for_direction(pitches, direction, rng):
     ascending = sorted(pitches)
     if direction == "up":
@@ -176,6 +193,7 @@ def _voicing_for_direction(pitches, direction, rng):
 def humanize_guitar_part(chords, bpm, dynamic_level="mf", strum_pattern=None, rng=None):
     """Compose strum spread, velocity shaping, dynamics, timing jitter and muted hits into one note list."""
     rng = rng or random.Random()
+    downbeat_down_range, other_down_range, up_range = _directional_velocity_ranges(dynamic_level)
     all_notes = []
 
     for idx, chord in enumerate(chords):
@@ -186,9 +204,9 @@ def humanize_guitar_part(chords, bpm, dynamic_level="mf", strum_pattern=None, rn
 
         is_downbeat = idx == 0 or chord.get("downbeat", False)
         if direction == "down":
-            vel_range = VELOCITY_DOWNBEAT_DOWN if is_downbeat else VELOCITY_OTHER_DOWN
+            vel_range = downbeat_down_range if is_downbeat else other_down_range
         else:
-            vel_range = VELOCITY_UP
+            vel_range = up_range
 
         base_notes = [
             {
@@ -224,6 +242,17 @@ if __name__ == "__main__":
     notes = add_muted_hit(notes, bpm=72, position_beat=1.75, pitch_set=[43, 55, 62],
                            velocity_range=MUTED_HIT_VELOCITY, duration_ms=MUTED_HIT_DURATION_MS, rng=rng)
 
-    print("Notes:")
+    print("Notes (dynamic_level='mf'):")
     for note in sorted(notes, key=lambda n: (n["start"], n["pitch"])):
         print(f"  {note}")
+
+    # dynamic_level should actually move the output: a quiet intro strum should sit well
+    # below a loud driving one, not produce the same velocities regardless of the setting.
+    quiet_notes = humanize_guitar_part(chords, bpm=72, dynamic_level="pp", rng=random.Random(42))
+    loud_notes = humanize_guitar_part(chords, bpm=72, dynamic_level="ff", rng=random.Random(42))
+    quiet_avg = sum(n["velocity"] for n in quiet_notes) / len(quiet_notes)
+    loud_avg = sum(n["velocity"] for n in loud_notes) / len(loud_notes)
+    print(f"\nAvg velocity at dynamic_level='pp': {quiet_avg:.1f}")
+    print(f"Avg velocity at dynamic_level='ff': {loud_avg:.1f}")
+    assert loud_avg > quiet_avg + 30, "dynamic_level isn't meaningfully changing output velocity"
+    print("OK: dynamic_level changes output velocity as expected.")
