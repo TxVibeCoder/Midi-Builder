@@ -97,6 +97,10 @@ anchor for a given groove), not a new code mechanism.
 - `rock/` — 4 rock styles (British Invasion, classic/arena rock, punk, 90s alt/grunge),
   see `rock/README.md` — the first collection here where the genre-level finding is that
   swing ratio doesn't apply at all (straight subdivision + backbeat instead)
+- `funk_soul/` — 5 styles (James Brown, Sly and the Family Stone, Parliament-Funkadelic,
+  Motown, Stax/Southern soul), see `funk_soul/README.md` — a third category distinct from
+  both swing-ratio genres and rock: straight 16th-note grid plus syncopation/ghost notes as
+  the defining mechanism (Danielsen 2006)
 
 ## CATALOG.md: the flat lookup table
 

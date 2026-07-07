@@ -36,6 +36,11 @@ searches, not a full batch) — treat its claims as more provisional than a `ful
 | Classic / Arena Rock | Led Zeppelin \| John Bonham \| Queen \| Brian May \| Boston \| Tom Scholz | rock/ | `rock/classic_arena_rock.md` | Powerful tom-heavy drumming, heavily layered/orchestrated guitar production | full |
 | Punk | Ramones \| Tommy Ramone \| Sex Pistols | rock/ | `rock/punk.md` | Fast, narrow, deliberately consistent pocket — a contrast case, not "zero humanization" | full |
 | 90s Alt / Grunge | Nirvana \| Kurt Cobain \| Soundgarden \| Matt Cameron \| Pearl Jam | rock/ | `rock/90s_alt_grunge.md` | Loud-quiet-loud dynamics; Soundgarden's real odd time signatures (5/4, 7/8, 7/4, 15/8) | full |
+| James Brown | Clyde Stubblefield \| Jabo Starks \| Funky Drummer \| on the one | funk_soul/ | `funk_soul/james_brown.md` | Straight 16th grid, syncopated snare/ghost notes, downbeat-emphasized "on the one" feel | full |
+| Sly and the Family Stone | Larry Graham \| slap bass \| Greg Errico \| Family Affair | funk_soul/ | `funk_soul/sly_and_the_family_stone.md` | Electric slap-bass origin (nuanced, not absolute "invention"); drum-machine/live-drum blending | full |
+| Parliament-Funkadelic | George Clinton \| Bootsy Collins \| P-Funk \| the One | funk_soul/ | `funk_soul/parliament_funkadelic.md` | Looser, effects-laden bass; "the One" extended into a whole-band philosophy; jam-oriented arrangements | full |
+| Motown | James Jamerson \| Benny Benjamin \| Funk Brothers \| Motown Sound | funk_soul/ | `funk_soul/motown.md` | Melodic, chromatic, syncopated lead bass; documented four-beat drum pattern | full |
+| Stax / Southern Soul | Al Jackson Jr. \| Booker T and the MGs \| Duck Dunn \| Memphis soul \| Green Onions | funk_soul/ | `funk_soul/stax_southern_soul.md` | Extremely tight, restrained "less is more" drumming; economical hook-based bass | full |
 
 ## Keeping this file in sync
 
