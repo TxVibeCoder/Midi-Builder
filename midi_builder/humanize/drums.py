@@ -250,8 +250,8 @@ def humanize_drum_part(notes, bpm, dynamic_level="mf", swing_amount=0.0, rng=Non
     """Compose swing, ghost notes, velocity dynamics and timing jitter into one call."""
     rng = _get_rng(rng)
     out = apply_swing(notes, bpm, swing_amount=swing_amount)
-    out = add_ghost_notes(out, bpm, rng=rng)
     out = apply_velocity_dynamics(out, dynamic_level=dynamic_level, rng=rng)
+    out = add_ghost_notes(out, bpm, rng=rng)
     out = humanize_timing(out, bpm, rng=rng)
     return sorted(out, key=lambda n: n["start"])
 
