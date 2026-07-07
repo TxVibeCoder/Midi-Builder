@@ -92,15 +92,27 @@ def apply_velocity_dynamics(notes, dynamic_level, accent_beats=None, rng=None):
 
 
 def apply_note_lengths(notes, bpm, articulation="normal", rng=None):
-    """Scale note durations to a fraction of the beat according to articulation."""
+    """Scale note durations to a fraction of the gap to the next note (not a fixed beat),
+    so this works for any subdivision density — quarter-note walking bass, 8th-note shuffle
+    patterns, or a sparse half-time line all articulate correctly instead of overlapping."""
     rng = _get_rng(rng)
     lo, hi = NOTE_LENGTH_FRACTION.get(articulation, NOTE_LENGTH_FRACTION["normal"])
     beat_s = _beat_seconds(bpm)
+
+    order = sorted(range(len(notes)), key=lambda i: notes[i]["start"])
+    gaps = {}
+    for rank, i in enumerate(order):
+        if rank + 1 < len(order):
+            gap = notes[order[rank + 1]]["start"] - notes[i]["start"]
+            gaps[i] = gap if gap > 0 else beat_s
+        else:
+            gaps[i] = beat_s  # last note: no next onset to measure against, fall back to a beat
+
     out = []
-    for n in notes:
+    for i, n in enumerate(notes):
         fraction = rng.uniform(lo, hi)
         new = dict(n)
-        new["duration"] = beat_s * fraction
+        new["duration"] = gaps[i] * fraction
         out.append(new)
     return out
 
@@ -175,5 +187,21 @@ if __name__ == "__main__":
         {"pitch": 35, "start": 3 * beat, "duration": beat, "velocity": 90},
     ]
     result = humanize_bass_part(walking_bass, bpm=100.0, dynamic_level="mf", articulation="normal", rng=random.Random(42))
+    print("Quarter-note walking bass:")
     for note in result:
-        print(note)
+        print(f"  {note}")
+
+    eighth = beat / 2.0
+    shuffle_bass = [
+        {"pitch": 28, "start": i * eighth, "duration": eighth, "velocity": 90}
+        for i in range(8)
+    ]
+    shuffle_result = apply_note_lengths(shuffle_bass, bpm=100.0, articulation="normal", rng=random.Random(42))
+    print("\n8th-note shuffle bass (checking no overlap):")
+    for i, note in enumerate(shuffle_result):
+        print(f"  {note}")
+        if i + 1 < len(shuffle_result):
+            gap_end = note["start"] + note["duration"]
+            next_start = shuffle_result[i + 1]["start"]
+            assert gap_end <= next_start, f"note {i} overlaps note {i + 1}: ends {gap_end}, next starts {next_start}"
+    print("OK: no overlap between consecutive 8th-note-spaced notes.")
