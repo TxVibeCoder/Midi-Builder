@@ -81,8 +81,11 @@ via ffmpeg, don't skip that trim step.
 
 ## Instruments covered so far
 
-Piano, bass guitar, acoustic guitar (strumming), acoustic drums. More to come — see
-Core Goal 4 in PROJECT_INTENT.md (strings, brass, woodwinds, synths, vocals, ...).
+Piano, bass guitar, acoustic guitar (strumming), acoustic drums, pedal steel guitar, fiddle.
+More to come — see Core Goal 4 in PROJECT_INTENT.md (strings, brass, woodwinds, synths,
+vocals, ...). Pedal steel and fiddle are the first modules to emit `pitchbend`/CC1 events
+(`midi_builder/midi_io.py` supports both) — see `research/Pedal Steel.md` and
+`research/Fiddle.md`.
 
 ## Related projects (standalone — see PROJECT_INTENT.md)
 

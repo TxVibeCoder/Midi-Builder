@@ -65,6 +65,9 @@ research-backed numeric humanization to the per-instrument skills.
    - Bass -> `humanize-bass` skill / `midi_builder.humanize.bass.humanize_bass_part`
    - Drums -> `humanize-drums` skill / `midi_builder.humanize.drums.humanize_drum_part`
    - Guitar (strummed) -> `humanize-guitar` skill / `midi_builder.humanize.guitar.humanize_guitar_part`
+   - Pedal steel -> `humanize-pedal-steel` skill / `midi_builder.humanize.pedal_steel.humanize_pedal_steel_part`
+     (also returns a `pitchbend` list for pedal/lever glides — see `write_midi`'s `part["pitchbend"]` in step 5)
+   - Fiddle -> `humanize-fiddle` skill / `midi_builder.humanize.fiddle.humanize_fiddle_part`
    - An instrument with no research/humanize module yet: say so explicitly, apply only
      generic `humanize_timing`-style jitter (small, ±5-10ms) as a placeholder, and flag it
      as a gap for a future research + module session (per PROJECT_INTENT.md Core Goal 4)
@@ -81,6 +84,8 @@ research-backed numeric humanization to the per-instrument skills.
            {"name": "Bass", "notes": bass_notes, "channel": 1, "program": 33},
            {"name": "Drums", "notes": drum_notes, "channel": 9, "program": 0},  # GM channel 10 = drums
            {"name": "Guitar", "notes": guitar_notes, "channel": 2, "program": 25},
+           # pedal steel's pitchbend list (glides) is a separate key from cc (swells):
+           {"name": "Steel", "notes": steel_result["notes"], "cc": swell_cc, "pitchbend": glide_events, "channel": 3, "program": 25},
        ],
        path="output/<descriptive-name>.mid",
        bpm=bpm,
