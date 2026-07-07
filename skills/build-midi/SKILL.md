@@ -19,13 +19,47 @@ research-backed numeric humanization to the per-instrument skills.
    Ask the user only if the idea is too ambiguous to make a reasonable call; otherwise
    make the reasonable call and note the assumptions made.
 
-2. **Compose plain note data per instrument**, as unhumanized note dicts:
+2. **Check the groove catalog.** If the idea names or clearly implies an artist, band, or
+   specific style — "give me a Texas shuffle," "something like Albert Collins," "outlaw
+   country feel" — check `research/grooves/CATALOG.md` (Name/Aliases columns) *before*
+   composing:
+   - **Match found** — read the matching doc. Let its "MIDI guidance" table inform the note
+     data written in step 3: treat `Sourced` rows as load-bearing, `Unsourced heuristic`
+     rows as an adjustable starting point, not a hard constraint. Cite which doc was used
+     in the final report (step 7). If the doc's `Status` in the catalog is `lightweight`,
+     say so in the report too (see the fallback below for what that means).
+   - **No match, but an artist/genre was named** — run the lightweight auto-research
+     fallback below before composing. Don't silently fall back to generic knowledge for a
+     named artist without at least attempting this.
+   - **No artist/genre named at all** ("a laid-back shuffle groove," "driving aggressive
+     electronic beat") — proceed with step 1's general-knowledge groove/feel call; there's
+     nothing in the catalog to check a generic feel description against.
+
+   **Lightweight auto-research fallback.** Run 1-2 targeted web searches (not the full
+   6-8-parallel-agent batch process used for planned research sessions — see
+   `research/grooves/README.md`'s citation standard for that) to sanity-check: (a) the
+   artist's actual genre/era/instrumentation, so the composition isn't wildly wrong (e.g.
+   don't write a shuffle for someone who's actually a ballad artist), and (b) one or two
+   concrete claims about their rhythmic signature if the searches turn any up easily. Don't
+   invent specifics the searches don't support — fall back to the nearest *already-covered*
+   style's general principles (per the "humanize by role" methodology in
+   `research/grooves/README.md`) rather than fabricating genre-specific numbers. Write a
+   short doc to `research/grooves/<appropriate_folder>/<artist_slug>.md` following the
+   existing skeleton (Feel → MIDI guidance table → Sources), marking every claim
+   `Unsourced heuristic` or `Reasonable synthesis` (a 1-2-search pass never earns
+   `Sourced`), and add its row to `CATALOG.md` with `Status: lightweight` — in the same
+   turn, not a follow-up. This persists the research so the next request for the same
+   artist gets a catalog hit instead of re-running the searches, per the Compounding
+   quality note below.
+
+3. **Compose plain note data per instrument**, as unhumanized note dicts:
    `{"pitch": int, "start": float_seconds, "duration": float_seconds, "velocity": int}`
    (velocity can be a rough placeholder here — humanization overwrites it). This is where
    arrangement/composition judgment lives: chord progressions, melodic lines, drum patterns,
    bass lines, strum patterns. Convert beats to seconds via `seconds = beats * 60.0 / bpm`.
+   If step 2 found a matching groove doc, this is where its guidance actually gets applied.
 
-3. **Humanize each part** by calling the matching skill/module — do not hand-roll timing or
+4. **Humanize each part** by calling the matching skill/module — do not hand-roll timing or
    velocity jitter here, the numbers already live in these modules:
    - Piano -> `humanize-piano` skill / `midi_builder.humanize.piano.humanize_piano_part`
    - Bass -> `humanize-bass` skill / `midi_builder.humanize.bass.humanize_bass_part`
@@ -36,7 +70,7 @@ research-backed numeric humanization to the per-instrument skills.
      as a gap for a future research + module session (per PROJECT_INTENT.md Core Goal 4)
      rather than inventing instrument-specific behavior.
 
-4. **Write the MIDI file** with `midi_builder.midi_io.write_midi`:
+5. **Write the MIDI file** with `midi_builder.midi_io.write_midi`:
 
    ```python
    from midi_builder.midi_io import write_midi
@@ -56,9 +90,9 @@ research-backed numeric humanization to the per-instrument skills.
    Drum parts must go on MIDI channel 9 (channel 10 in 1-indexed GM convention) to hit the
    GM drum kit. Output always goes in `output/` (gitignored — scratch, not source of truth).
 
-5. **Render audio previews** (full mix + per-instrument stems, always — this is a valued
+6. **Render audio previews** (full mix + per-instrument stems, always — this is a valued
    part of the deliverable, not optional) with `midi_builder.render.render_previews`, using
-   the *same* `parts` list from step 4:
+   the *same* `parts` list from step 5:
 
    ```python
    from midi_builder.render import render_previews
@@ -73,10 +107,11 @@ research-backed numeric humanization to the per-instrument skills.
    If FluidSynth or the soundfont is missing, say so explicitly and hand back the `.mid` file
    alone rather than silently skipping audio.
 
-6. **Report what was built**: structure, instruments, bpm/key, the MP3 mix + stem paths, and
-   any placeholder/gap instruments from step 3. If something sounds wrong when played back,
-   the fix belongs in the relevant research doc + humanize module (per the Working Philosophy
-   in PROJECT_INTENT.md), not a one-off patch to this session's output.
+7. **Report what was built**: structure, instruments, bpm/key, the MP3 mix + stem paths, any
+   placeholder/gap instruments from step 4, and which groove doc (if any) informed the
+   composition per step 2. If something sounds wrong when played back, the fix belongs in
+   the relevant research doc + humanize module (per the Working Philosophy in
+   PROJECT_INTENT.md), not a one-off patch to this session's output.
 
 ## Compounding quality
 

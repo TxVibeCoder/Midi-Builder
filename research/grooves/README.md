@@ -94,3 +94,18 @@ anchor for a given groove), not a new code mechanism.
   90s neotraditional), see `country/README.md`
 - `modern_worship/` — arrangement/dynamics methodology (not a fixed rhythmic pattern like
   the other docs — see `modern_worship/README.md` for why this category is different)
+
+## CATALOG.md: the flat lookup table
+
+`CATALOG.md` in this directory is a single flat index across every subfolder above —
+`skills/build-midi/SKILL.md` checks it (Name/Aliases columns) before composing whenever an
+idea names or implies an artist, band, or specific style, so a request like "give me an
+Albert Collins feel" actually finds `albert_collins.md` instead of the doc sitting unused.
+
+**Any time a new groove doc is added — from a planned research batch or from `build-midi`'s
+lightweight auto-research fallback — add its row to `CATALOG.md` in the same commit.** The
+per-folder "Docs in this directory" lists (this file, `country/README.md`,
+`modern_worship/README.md`) stay too — they're the narrative index for humans reading this
+directory; `CATALOG.md` is the flat lookup table the skill actually reads, and it must never
+fall out of date. A missed row means `build-midi` silently treats an already-covered artist
+as uncovered — that's the specific failure mode this rule exists to prevent.
