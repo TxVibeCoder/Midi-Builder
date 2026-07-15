@@ -57,6 +57,9 @@ for detail):
 - `western_swing.md` — Bob Wills, jazz-informed dance-band country
 - `bluegrass.md` — Bill Monroe, acoustic hard-driving string-band music
 - `rockabilly.md` — Sun Records-era, Johnny Cash's "boom-chicka-boom"
+- `train_beat_boom_chicka.md` — full-kit drummed train beat for country gospel/driving
+  up-tempo styles; user-validated by ear, not documentary-researched (see its own Status
+  section) — distinct from `rockabilly.md`'s drummerless original
 - `cajun_tex_mex.md` — conjunto/norteño, accordion-driven dance music
 - `country_waltz.md` — 3/4 time country ballads
 - `neotraditional_90s.md` — 1984-1996 "New Traditionalist" movement

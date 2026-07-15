@@ -7,7 +7,10 @@ standard, and "Keeping CATALOG.md in sync" below for the maintenance rule.
 
 **Status** column: `full` = built via a real multi-agent research batch (see README.md's
 citation standard); `lightweight` = built via `build-midi`'s auto-research fallback (1-2
-searches, not a full batch) — treat its claims as more provisional than a `full` doc's.
+searches, not a full batch) — treat its claims as more provisional than a `full` doc's;
+`user-validated` = not from written research at all, confirmed by ear against a real
+practitioner's specific use case in a build session — solid for that narrow purpose, not
+a genre-wide claim (see the doc's own "Status" section for detail).
 
 | Name | Aliases | Genre folder | Doc path | Descriptor | Status |
 |---|---|---|---|---|---|
@@ -27,6 +30,7 @@ searches, not a full batch) — treat its claims as more provisional than a `ful
 | Western Swing | Bob Wills \| Texas Playboys | country/ | `country/western_swing.md` | Jazz-informed country dance-band music, most jazz DNA of the collection | full |
 | Bluegrass | Bill Monroe \| string band | country/ | `country/bluegrass.md` | Acoustic hard-driving string-band precision; mandolin=snare, bass=kick roles | full |
 | Rockabilly | Johnny Cash \| Tennessee Two \| Sun Records | country/ | `country/rockabilly.md` | Sun Records-era country plus early rock and roll, "boom-chicka-boom" | full |
+| Train Beat / Boom-Chicka (Drummed) | country gospel \| funky farm night \| boom-chicka pocket \| driving up-tempo country | country/ | `country/train_beat_boom_chicka.md` | Full-kit train beat: kick every beat, snare accents the "&" (never the downbeat) with a softer "e" pickup on beats 1 & 3 | user-validated |
 | Cajun / Tex-Mex | conjunto \| norteño \| Flaco Jiménez \| polka country | country/ | `country/cajun_tex_mex.md` | Accordion-driven conjunto/norteño dance music, German/Mexican polka lineage | full |
 | Country Waltz | 3/4 country ballad \| Tennessee Waltz | country/ | `country/country_waltz.md` | 3/4-time country ballads | full |
 | 90s Neotraditional Country | George Strait \| Reba McEntire \| Dwight Yoakam \| New Traditionalists | country/ | `country/neotraditional_90s.md` | 1984-1996 "New Traditionalist" movement, reaction to pop-crossover country | full |
