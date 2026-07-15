@@ -201,6 +201,66 @@ So near 120 BPM at 480 PPQ, **1 tick ≈ 1 ms** — a convenient rule of thumb.
 | Muddy low close voicings | Boomy, unclear | Roots/5ths/octaves low; thirds above C3 |
 | Both hands perfectly synced | Unnaturally tight | Melody leads ~20–30 ms |
 
+### 9. Cross-Validation Against MAESTRO
+
+To check the numbers above against real captured performances rather than cited papers and
+vendor tables alone, 150 files were sampled from Google Magenta's **MAESTRO v3.0.0** dataset
+(200+ hrs of Yamaha Disklavier recordings from the International Piano-e-Competition,
+CC BY-NC-SA, `magenta.tensorflow.org/datasets/maestro` — MIDI-only download is 56MB, not the
+often-quoted 101GB audio+MIDI bundle) and parsed with `mido` against
+`midi_builder/humanize/piano.py`. Chord events were found by clustering note onsets within
+50ms; for each cluster, the highest-pitch note was treated as a proxy for "the melody note"
+(an imperfect proxy in contrapuntal/fugal passages, noted below).
+
+- **Chord roll spacing — confirmed.** Across 416,525 per-step onset deltas within 228,027
+  chord clusters, the median |step| was 10.4 ms (mean 13.7 ms) — squarely inside
+  `ROLL_AUDIBLE_MS_PER_NOTE` (10–25 ms). 29.5% of clusters were essentially block chords
+  (<10ms total spread), consistent with real players mixing tight and rolled chords rather
+  than rolling everything.
+- **Roll direction is not reliably bottom-to-top — open question.** The *signed* per-step
+  delta averaged slightly negative (mean −2.5 ms, median −2.6 ms) rather than solidly
+  positive, meaning ascending (bottom-to-top) and descending rolls occur in real playing at
+  close to a 50/50 mix, not the fixed always-ascending order `roll_chord` currently applies.
+  Worth a future revision (a direction parameter or randomized order) rather than an
+  immediate change here.
+- **Melody lead — directionally confirmed but weaker and less universal than assumed.** Among
+  clusters where the top note actually led the rest (62.8% of all clusters — i.e. more than a
+  third of the time it did *not*), the median lead was 12.6 ms and the mean 15.6 ms (p90 =
+  33.3 ms) — real leads do reach into `MELODY_LEAD_MS`'s 20–30 ms band at the expressive end,
+  but the typical case runs lower, and `voice_melody` currently applies a 20–30 ms lead to
+  *every* cluster unconditionally rather than the ~63%-of-the-time, smaller-median behavior
+  seen here. This is consistent with the doc's own existing caveat that Goebl (2001) considers
+  the lead partly a "velocity artifact" of striking louder notes rather than a deliberate
+  separate timing choice — the real data doesn't contradict `MELODY_LEAD_MS`, but doesn't
+  fully justify applying it as a certainty either.
+- **Melody velocity boost — real data runs lower than the current range; flagged, not changed.**
+  Median boost of the top note over the rest of its cluster was 10.0 (mean 9.5), below the
+  entire `MELODY_VELOCITY_BOOST` range (15–30), across a very large sample (228,027 clusters).
+  This is a cleaner signal than most findings in this section (single instrument, large n,
+  same Goebl-studied phenomenon) — but MAESTRO is virtuosic concert/competition repertoire
+  (Beethoven, Chopin, contemporary concert works), a different texture and playing style from
+  the pop/worship-style arrangements this module mostly targets, and the top-note-of-cluster
+  proxy is noisier in contrapuntal writing than in simple melody+accompaniment textures.
+  Recorded as a real, well-powered data point suggesting the current boost may run high —
+  not acted on here given the genre mismatch.
+- **Sustain pedal timing and shape — the current on/off model doesn't match real pedaling; the
+  clearest finding of this pass.** MAESTRO's Disklavier captures continuous CC64 ramps (e.g. a
+  press observed as 127→117→111→107→103→98→93→85→79→73→69...), not the instantaneous 0/127
+  jumps `generate_pedal_cc` emits. Measuring the time each ramp crosses the halfway point
+  (value 64) relative to the nearest chord onset: median press-crossing delay was 102 ms
+  (mean 116 ms, p10 = 26 ms) — noticeably slower than `PEDAL_PRESS_DELAY_MS` (20–60 ms), though
+  the fast end of the real distribution does fall in that band. Median release-crossing
+  occurred 70 ms *before* the next chord's onset (mean 99 ms) — much earlier than
+  `PEDAL_LIFT_LEAD_MS`'s "at or a hair before" (0 ms) assumption. Both numbers are inflated by
+  the fact that real pedal motion is gradual (the crossing-64 method partly measures ramp
+  *duration*, not just reaction time), which is itself the headline finding: this project's
+  existing caveat that "many libraries treat CC64 as on/off; check whether yours supports
+  partial pedaling" is worth taking seriously in the *generator*, not just the playback
+  library — `generate_pedal_cc` producing only discrete 0/127 pairs is a real simplification
+  gap relative to how a real damper pedal moves. A ramped/continuous CC64 model (already
+  partially anticipated by `PEDAL_HALF_VALUES`) is a more promising next step than retuning
+  the two delay constants in isolation.
+
 ## Recommendations
 
 **Stage 1 — Get the fundamentals right (do these first, biggest payoff):**

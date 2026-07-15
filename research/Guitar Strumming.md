@@ -115,6 +115,35 @@ Open-source references confirm this is the standard approach: the `chords2midi` 
 - **Relentless constant strumming with no rests** → build in space, ghost strokes, and section dynamics.
 - **Thinking like a keyboardist, not a guitarist** → the deepest fix; study real multitracks and mirror how a player would actually execute the part. If a passage still sounds synthetic despite effort, consider leaning into the sound (effects, a distinct part) rather than chasing an unconvincing imitation — or use a purpose-built library where a real guitarist's performance is already sampled.
 
+### 6. Cross-Validation Against Real Performance Data (GuitarSet)
+
+To check the strum-spread numbers above against a real recorded corpus rather than vendor
+documentation alone, **GuitarSet** (Xi et al. 2018, 360 excerpts / 6 guitarists, real unquantized
+per-string onset timing, CC BY 4.0) was pulled via its Hugging Face mirror
+(`huggingface.co/datasets/jhartquist/guitarset` — the original Zenodo host was unreachable from
+this network) and its 180 "comp" (accompaniment/strumming) excerpts were parsed for chord-strum
+events: clusters of 3–6 simultaneous note onsets within 250 ms, sorted low→high by string.
+
+- **The general TIGHT/MEDIUM/SLOW banding is confirmed.** Across 6,748 real strum events, the
+  median per-string onset step was 8.0 ms and the median total low→high spread was 21.0 ms — both
+  landing inside `STRUM_SPREAD_TIGHT_MS` (5–10 ms/string). 80% of all real strums fell in the
+  "tight" total-spread band (≤50 ms); only 12.7% were "slow" (100–200 ms). Direction also checked
+  out: 60.4% of steps ran low→high (down-strum-like) vs. 33.5% high→low (up-strum-like).
+- **Open question, not yet acted on: the ballad-specific default may run too loose.** Restricting
+  to just the ballad-tempo excerpts (68–85 BPM, matching the `DOWN_STRUM_SPREAD_MS` "worship
+  ballad ~72 BPM" calibration) still produced a tight real result — median per-string step 5.8 ms,
+  median total spread 23.9 ms (n=635) — noticeably tighter than the current 15–20 ms/string ballad
+  default. **Two confounds keep this from being an actionable correction on its own:** (1)
+  GuitarSet is captured on an electric guitar via hexaphonic pickup (see its `audio_hex_*`
+  columns), not acoustic — thinner strings/lower action plausibly make tight, consistent strums
+  easier than on acoustic; (2) its "comp" tracks are session-musician exercises over a backing
+  track, not necessarily the deliberate, spacious phrasing a worship ballad calls for. Recorded
+  here as a real data point worth another look (e.g. against an acoustic-specific corpus, if one
+  is ever found) rather than a basis to change `DOWN_STRUM_SPREAD_MS` now.
+- **Velocity remains unvalidated by this pass.** GuitarSet's annotations carry no velocity/dynamics
+  data (confirmed absent from its schema), so none of the velocity contours in `guitar.py`
+  (`VELOCITY_DOWNBEAT_DOWN`, `STRUM_INTERNAL_GRADIENT`, etc.) could be checked against it.
+
 ## Recommendations
 
 **Stage 1 — Get the mechanics right (do this first).**

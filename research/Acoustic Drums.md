@@ -183,6 +183,43 @@ Across a **bar**, accent the backbeats and the downbeat; across a **phrase**, bu
 - **Ignoring hi-hat choke** → ensure open hats close on the following closed/pedal note.
 - **Maxing everything to 127** → back off peaks to ~110–115; it restores tone and lets round-robin/velocity layers work.
 
+### 7. Cross-Validation Against the Groove MIDI Dataset
+
+To sanity-check the numbers above against real captured performances (not just cited papers),
+all 1,150 files of Google Magenta's **Groove MIDI Dataset** (GMD — professional drummers on a
+Roland TD-11, genre-tagged, CC BY 4.0, `magenta.withgoogle.com/datasets/groove`) were parsed
+with `mido` and compared against `midi_builder/humanize/drums.py`'s parameters. Two findings
+replicate cleanly; one does not, and the negative result is recorded here rather than discarded,
+per this project's citation-honesty standard (see `research/grooves/README.md`).
+
+- **Ghost notes are real and prevalent — confirmed.** Across ~135k real snare hits, 45.4% land
+  below velocity 50, with a clear low-velocity sub-population (p25 = 34, squarely inside
+  `GHOST_VELOCITY_RANGE` (20–45)). This is strong, high-sample-size confirmation that the
+  ghost-note mechanism itself (not just its velocity range) reflects real drumming, not an
+  invented embellishment.
+- **Relative micro-timing tightness across voices — suggestive, not conclusive; contradicts a
+  current assumption.** Measuring each hit's deviation from the nearest 16th-note grid (mean
+  |deviation| in ms) across the whole dataset, closed hi-hat came out tightest (17.9 ms) and
+  kick loosest among the "anchor" voices (22.0 ms) — the reverse of
+  `TIMING_JITTER_MS_BY_INSTRUMENT`'s current assumption that kick is the tightest voice (1–3 ms)
+  and hi-hat looser (2–5 ms). **Caveat that blocks acting on this:** a grid-deviation measure
+  can't separate genuine random jitter from *intentional* placement — genre-specific 16th-note
+  funk kick patterns, swing, and laid-back snare all read as "deviation" to this method, and GMD
+  pools 18 genres/all tempos together. The absolute ms figures here are therefore not
+  comparable to Hellmer & Madison's controlled-study SD, and the ordering could easily be a
+  genre-mix artifact rather than a real per-voice tightness ranking. Left unresolved — worth a
+  proper per-genre re-analysis before touching `TIMING_JITTER_MS_BY_INSTRUMENT`, not a basis to
+  change it now.
+- **Swing-ratio-vs-tempo cross-check — inconclusive, not a refutation of Friberg & Sundström.**
+  An attempt to replicate `SWING_RATIO_BY_BPM` by measuring consecutive ride/hi-hat
+  inter-onset-interval ratios on the jazz/blues/afrocuban/latin subset (262 files) produced a
+  non-monotonic curve (≈1.0–1.3 at 80–160 BPM, jumping to ≈1.7–2.1 at 180–220 BPM, dropping back
+  at 300 BPM) rather than the expected smooth decline toward 1:1 at higher tempo. Likely causes:
+  mixing latin/afrocuban clave-based subdivision (not swing at all) into the same bucket as
+  jazz swing, small sample sizes at tempo extremes (as few as 109 ratio-pairs), and up-tempo
+  jazz frequently being felt in half-time (doubling the effective BPM bucket). This is a
+  methodology failure, not evidence against the paper — `SWING_RATIO_BY_BPM` stays as-is.
+
 ## Recommendations
 
 **Stage 1 — Build the skeleton (get it playing right).** Pick tempo, time signature, and the genre's core groove from §3–4. Program kick + snare first, then the hat/ride ostinato. Use realistic velocities from the table (snare ~107, hats ~60–95, kick ~90–110), not flat 100/127. Benchmark to change course: if the loop already sounds mechanical with correct velocities, your library likely lacks round-robin — switch to one that has it (or lean harder on velocity variation in code).
