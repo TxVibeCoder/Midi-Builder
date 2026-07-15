@@ -15,6 +15,7 @@ output/**/*.mid
 output/**/*.wav
 output/**/*.mp3
 output/**/*.aiff
+output/**/*.json
 !output/.gitkeep
 
 # Soundfonts — large binary assets, fetched on demand, not tracked

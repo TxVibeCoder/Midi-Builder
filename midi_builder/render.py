@@ -21,6 +21,23 @@ _FFMPEG_FALLBACKS = glob.glob(
 )
 
 
+def _run(cmd):
+    """Run a render tool subprocess, surfacing its stderr if it fails.
+
+    Bare check=True + capture_output=True raises a CalledProcessError whose message is
+    just the command line and exit code — the tool's actual error text has been captured
+    but never shown. Re-wrap so FluidSynth/ffmpeg failures are diagnosable.
+    """
+    try:
+        return subprocess.run(cmd, check=True, capture_output=True)
+    except subprocess.CalledProcessError as e:
+        detail = (e.stderr or e.stdout or b"").decode(errors="replace").strip()
+        raise RuntimeError(
+            f"{os.path.basename(cmd[0])} failed with exit code {e.returncode}: "
+            f"{detail or '(no stderr/stdout captured)'}"
+        ) from e
+
+
 def _find_tool(name, fallbacks):
     found = shutil.which(name)
     if found:
@@ -46,32 +63,25 @@ def render_midi_to_wav(midi_path, wav_path, soundfont=None, sample_rate=44100, t
         raise FileNotFoundError(f"Soundfont not found: {soundfont}")
 
     raw_wav = wav_path + ".raw.wav"
-    subprocess.run(
+    _run(
         [
             fluidsynth_path(), "-n", "-i", "-q",
             "-r", str(sample_rate),
             "-F", raw_wav,
             soundfont, midi_path,
-        ],
-        check=True, capture_output=True,
+        ]
     )
 
     midi_length = mido.MidiFile(midi_path).length
     duration = midi_length + tail_seconds
 
-    subprocess.run(
-        [ffmpeg_path(), "-y", "-i", raw_wav, "-t", str(duration), wav_path],
-        check=True, capture_output=True,
-    )
+    _run([ffmpeg_path(), "-y", "-i", raw_wav, "-t", str(duration), wav_path])
     os.remove(raw_wav)
     return wav_path
 
 
 def wav_to_mp3(wav_path, mp3_path, bitrate="192k"):
-    subprocess.run(
-        [ffmpeg_path(), "-y", "-i", wav_path, "-codec:a", "libmp3lame", "-b:a", bitrate, mp3_path],
-        check=True, capture_output=True,
-    )
+    _run([ffmpeg_path(), "-y", "-i", wav_path, "-codec:a", "libmp3lame", "-b:a", bitrate, mp3_path])
     return mp3_path
 
 
