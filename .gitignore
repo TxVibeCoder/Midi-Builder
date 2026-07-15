@@ -9,11 +9,12 @@ venv/
 .ruff_cache/
 *.egg-info/
 
-# Generated output — scratch, not source of truth
-output/*.mid
-output/*.wav
-output/*.mp3
-output/*.aiff
+# Generated output — scratch, not source of truth. Recursive (**) because build-midi's
+# structured output nests per-track files under output/<track-name>/{stems,sections}/.
+output/**/*.mid
+output/**/*.wav
+output/**/*.mp3
+output/**/*.aiff
 !output/.gitkeep
 
 # Soundfonts — large binary assets, fetched on demand, not tracked
