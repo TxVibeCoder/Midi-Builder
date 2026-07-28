@@ -89,7 +89,7 @@ vocals, ...). Pedal steel and fiddle are the first modules to emit `pitchbend`/C
 
 ## Related projects (standalone — see PROJECT_INTENT.md)
 
-- `C:\Dev\Documents\FORGE` — in-progress live-performance DAW (real-time/controller-driven).
-- `C:\Dev\Documents\MOOG Project` — houses SynthStack, MP3 Press, ClipKit, Board Builder.
+- `..\FORGE` (sibling directory) — in-progress live-performance DAW (real-time/controller-driven).
+- `..\MOOG Project` (sibling directory) — houses SynthStack, MP3 Press, ClipKit, Board Builder.
 - These are isolated, single-purpose projects. MIDI Builder doesn't integrate with them
   directly (e.g. audio rendering here is self-contained, not routed through MP3 Press).

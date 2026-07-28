@@ -28,13 +28,13 @@ Inspired by GarageBand's "Smart Drummer" — instead of separate sliders for vol
 
 ## Relationship to Other Projects
 
-- **Not a replacement for Forge** (`C:\Dev\Documents\FORGE`). Forge is being built for
+- **Not a replacement for Forge** (the sibling `..\FORGE` directory). Forge is being built for
   live, real-time control (EDM-style, controller-driven performance) — a different problem
   from generating arrangement drafts. MIDI Builder is about composition and drafting; Forge
   is about live playback and control.
 - **Feeds Forge and other tools.** Humanization skills and generated MIDI drafts from this
   project should be usable as raw material inside Forge or other audio tools, not siloed.
-- **Standalone from the MOOG Project** (`C:\Dev\Documents\MOOG Project`), which houses
+- **Standalone from the MOOG Project** (the sibling `..\MOOG Project` directory), which houses
   SynthStack, MP3 Press, ClipKit, and Board Builder, and from John (stem separator). Those
   remain isolated, single-purpose projects. This project doesn't need to integrate with them
   directly — if MIDI Builder ever needs MP3 rendering, that's handled locally (see
